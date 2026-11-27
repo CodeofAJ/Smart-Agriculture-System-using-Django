@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'activities',
     'inventory',
     'farm_records',
+    'financial_reports',
 
 ]
 

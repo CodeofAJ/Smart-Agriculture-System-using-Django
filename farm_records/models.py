@@ -32,10 +32,18 @@ class Harvest(models.Model):
         default='GOOD'
     )
 
+    # selling_price = models.DecimalField(
+    #     max_digits=10,
+    #     decimal_places=2,
+    #     default=0
+    # )
+
     selling_price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        default=0
+        default=0,
+        verbose_name="Selling Price per Unit",
+        help_text="Enter the selling price for one unit of harvested produce."
     )
 
     notes = models.TextField(blank=True)
