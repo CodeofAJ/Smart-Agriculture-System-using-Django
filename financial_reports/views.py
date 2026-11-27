@@ -3,6 +3,7 @@ from django.shortcuts import render
 
 from decimal import Decimal
 
+from django.db.models.functions import TruncMonth
 from django.db.models import Sum, F, ExpressionWrapper, DecimalField
 from django.utils import timezone
 from django.views.generic import TemplateView
@@ -105,6 +106,8 @@ class FinancialReportView(AdminRequiredMixin, TemplateView):
         # ----------------------------------
         net_profit = total_revenue - total_expenses
 
+        absolute_net_profit = abs(net_profit)
+
         # ----------------------------------
         # 9. Calculate profit margin
         # ----------------------------------
@@ -115,8 +118,80 @@ class FinancialReportView(AdminRequiredMixin, TemplateView):
         else:
             profit_margin = Decimal('0.00')
 
+
+
+                # ----------------------------------
+        # 10. Monthly Revenue Aggregation
         # ----------------------------------
-        # 10. Send data to template
+        monthly_revenue_data = (
+            harvests
+            .annotate(month=TruncMonth('harvest_date'))
+            .values('month')
+            .annotate(
+                total=Sum(
+                    revenue_expression,
+                    default=Decimal('0.00')
+                )
+            )
+            .order_by('month')
+        )
+
+        # ----------------------------------
+        # 11. Monthly Expense Aggregation
+        # ----------------------------------
+        monthly_expense_data = (
+            expenses
+            .annotate(month=TruncMonth('expense_date'))
+            .values('month')
+            .annotate(
+                total=Sum('amount', default=Decimal('0.00'))
+            )
+            .order_by('month')
+        )
+
+        # ----------------------------------
+        # 12. Prepare Monthly Chart Data
+        # ----------------------------------
+        revenue_by_month = {
+            item['month'].strftime('%Y-%m'): item['total']
+            for item in monthly_revenue_data
+        }
+
+        expenses_by_month = {
+            item['month'].strftime('%Y-%m'): item['total']
+            for item in monthly_expense_data
+        }
+
+        # Combine months from both querysets.
+        all_months = sorted(
+            set(revenue_by_month.keys()) |
+            set(expenses_by_month.keys())
+        )
+
+        chart_labels = []
+        chart_revenue = []
+        chart_expenses = []
+        chart_profit = []
+
+        for month in all_months:
+
+            revenue = revenue_by_month.get(month, Decimal('0.00'))
+            expense = expenses_by_month.get(month, Decimal('0.00'))
+
+            profit = revenue - expense
+
+            chart_labels.append(
+                timezone.datetime.strptime(month, '%Y-%m').strftime('%b %Y')
+            )
+
+            chart_revenue.append(float(revenue))
+            chart_expenses.append(float(expense))
+            chart_profit.append(float(profit))
+        
+
+
+        # ----------------------------------
+        # Send data to template
         # ----------------------------------
         context.update({
             'period': period,
@@ -126,10 +201,17 @@ class FinancialReportView(AdminRequiredMixin, TemplateView):
             'total_revenue': total_revenue,
             'total_expenses': total_expenses,
             'net_profit': net_profit,
+            'absolute_net_profit': absolute_net_profit,
             'profit_margin': profit_margin,
 
             'harvest_count': harvests.count(),
             'expense_count': expenses.count(),
+
+            # Monthly chart datasets
+            'chart_labels': chart_labels,
+            'chart_revenue': chart_revenue,
+            'chart_expenses': chart_expenses,
+            'chart_profit': chart_profit,
         })
 
         return context

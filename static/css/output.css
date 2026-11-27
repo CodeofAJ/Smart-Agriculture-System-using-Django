@@ -1691,6 +1691,9 @@
       }
     }
   }
+  .relative {
+    position: relative;
+  }
   .static {
     position: static;
   }
@@ -1977,6 +1980,9 @@
   }
   .mx-auto {
     margin-inline: auto;
+  }
+  .my-0 {
+    margin-block: 0px;
   }
   .my-1 {
     margin-block: var(--spacing);
@@ -2910,6 +2916,9 @@
   }
   .italic {
     font-style: italic;
+  }
+  .opacity-0 {
+    opacity: 0%;
   }
   .shadow {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
