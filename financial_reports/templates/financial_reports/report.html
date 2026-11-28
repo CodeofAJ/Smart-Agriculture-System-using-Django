@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Financial Reports | Smart Agriculture{% endblock %}
@@ -26,8 +25,7 @@
     <!-- Filters -->
     <div class="card bg-base-100 shadow-sm border border-base-300">
         <div class="card-body">
-            <form method="GET"
-                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <form method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
                 <!-- Period Filter -->
                 <div class="form-control">
@@ -36,18 +34,15 @@
                     </label>
 
                     <select name="period" class="select select-bordered w-full">
-                        <option value="this_month"
-                            {% if period == 'this_month' %}selected{% endif %}>
+                        <option value="this_month" {% if period == 'this_month' %}selected{% endif %}>
                             This Month
                         </option>
 
-                        <option value="this_year"
-                            {% if period == 'this_year' %}selected{% endif %}>
+                        <option value="this_year" {% if period == 'this_year' %}selected{% endif %}>
                             This Year
                         </option>
 
-                        <option value="all_time"
-                            {% if period == 'all_time' %}selected{% endif %}>
+                        <option value="all_time" {% if period == 'all_time' %}selected{% endif %}>
                             All Time
                         </option>
                     </select>
@@ -63,8 +58,7 @@
                         <option value="">All Crops</option>
 
                         {% for crop in crops %}
-                            <option value="{{ crop.pk }}"
-                                {% if selected_crop == crop.pk|stringformat:"s" %}selected{% endif %}>
+                            <option value="{{ crop.pk }}" {% if selected_crop == crop.pk|stringformat:"s" %} selected {% endif %}>
                                 {{ crop.name }}
                             </option>
                         {% endfor %}
@@ -82,8 +76,7 @@
                             Apply Filters
                         </button>
 
-                        <a href="{% url 'financial_reports:report' %}"
-                           class="btn btn-ghost">
+                        <a href="{% url 'financial_reports:report' %}" class="btn btn-ghost">
                             Reset
                         </a>
                     </div>
@@ -117,6 +110,7 @@
                 </div>
             </div>
 
+
             <!-- Expenses -->
             <div class="card bg-base-100 shadow-sm border border-base-300">
                 <div class="card-body gap-2">
@@ -144,12 +138,11 @@
                     </div>
 
                     <h3 class="text-2xl font-bold {% if net_profit >= 0 %}text-success{% else %}text-error{% endif %}">
-                        {% if net_profit < 0 %}-{% endif %}₹{{ absolute_net_profit|floatformat:2 }}
-                    </h3>
+                        {% if net_profit < 0 %}-{% endif %}₹{{ absolute_net_profit|floatformat:2 }} </h3>
 
-                    <p class="text-xs text-base-content/50">
-                        Revenue minus expenses
-                    </p>
+                            <p class="text-xs text-base-content/50">
+                                Revenue minus expenses
+                            </p>
                 </div>
             </div>
 
@@ -161,7 +154,8 @@
                         <div class="badge badge-info badge-outline">Percentage</div>
                     </div>
 
-                    <h3 class="text-2xl font-bold {% if profit_margin >= 0 %}text-success{% else %}text-error{% endif %}">
+                    <h3
+                        class="text-2xl font-bold {% if profit_margin >= 0 %}text-success{% else %}text-error{% endif %}">
                         {{ profit_margin|floatformat:2 }}%
                     </h3>
 
@@ -173,6 +167,61 @@
 
         </div>
     </div>
+
+
+    <!-- Financial Charts -->
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-8">
+
+        <!-- Monthly Revenue Chart -->
+        <div class="card bg-base-100 shadow-sm border border-base-200">
+            <div class="card-body">
+                <h2 class="card-title text-lg">
+                    Monthly Harvest Revenue
+                </h2>
+                <p class="text-sm text-base-content/60">
+                    Revenue generated from harvested crops
+                </p>
+
+                <div class="relative h-72 w-full">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Expenses Chart -->
+        <div class="card bg-base-100 shadow-sm border border-base-200">
+            <div class="card-body">
+                <h2 class="card-title text-lg">
+                    Monthly Farm Expenses
+                </h2>
+                <p class="text-sm text-base-content/60">
+                    Expenses recorded for farm operations
+                </p>
+
+                <div class="relative h-72 w-full">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profit and Loss Chart -->
+        <div class="card bg-base-100 shadow-sm border border-base-200 xl:col-span-2">
+            <div class="card-body">
+                <h2 class="card-title text-lg">
+                    Monthly Profit and Loss
+                </h2>
+                <p class="text-sm text-base-content/60">
+                    Comparison of monthly revenue and expenses
+                </p>
+
+                <div class="relative h-80 w-full">
+                    <canvas id="profitLossChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 
     <!-- Financial Calculation -->
     <div class="card bg-base-100 shadow-sm border border-base-300">
@@ -207,8 +256,7 @@
                 <div class="flex items-center justify-between gap-3">
                     <span class="font-semibold">Net Profit / Loss</span>
                     <span class="text-xl font-bold {% if net_profit >= 0 %}text-success{% else %}text-error{% endif %}">
-                        {% if net_profit < 0 %}-{% endif %}₹{{ net_profit|stringformat:".2f"|cut:"-" }}
-                    </span>
+                        {% if net_profit < 0 %}-{% endif %}₹{{ net_profit|stringformat:".2f"|cut:"-" }} </span>
                 </div>
 
             </div>
@@ -228,4 +276,142 @@
 
 </div>
 
+
+{% block extra_js %}
+
+{{ block.super }}   
+
+{{ chart_labels|json_script:"chart-labels" }}
+{{ chart_revenue|json_script:"chart-revenue" }}
+{{ chart_expenses|json_script:"chart-expenses" }}
+{{ chart_profit|json_script:"chart-profit" }}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        // Get chart data from Django
+        const labels = JSON.parse(
+            document.getElementById('chart-labels').textContent
+        );
+
+        const revenueData = JSON.parse(
+            document.getElementById('chart-revenue').textContent
+        );
+
+        const expenseData = JSON.parse(
+            document.getElementById('chart-expenses').textContent
+        );
+
+        const profitData = JSON.parse(
+            document.getElementById('chart-profit').textContent
+        );
+
+        // Common chart options
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                intersect: false,
+                mode: 'index'
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            return context.dataset.label + ': ₹' +
+                                Number(context.raw).toLocaleString('en-IN', {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                });
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function (value) {
+                            return '₹' + Number(value).toLocaleString('en-IN');
+                        }
+                    }
+                }
+            }
+        };
+
+        // 1. Monthly Revenue Chart
+        new Chart(document.getElementById('revenueChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Revenue',
+                    data: revenueData,
+                    backgroundColor: '#16a34a',
+                    borderRadius: 6
+                }]
+            },
+            options: commonOptions
+        });
+
+        // 2. Monthly Expenses Chart
+        new Chart(document.getElementById('expenseChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Expenses',
+                    data: expenseData,
+                    borderColor: '#f97316',
+                    backgroundColor: 'rgba(249, 115, 22, 0.15)',
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 4
+                }]
+            },
+            options: commonOptions
+        });
+
+        // 3. Monthly Profit and Loss Chart
+        new Chart(document.getElementById('profitLossChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Revenue',
+                        data: revenueData,
+                        backgroundColor: '#16a34a',
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'Expenses',
+                        data: expenseData,
+                        backgroundColor: '#f97316',
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'Profit / Loss',
+                        data: profitData,
+                        type: 'line',
+                        borderColor: '#2563eb',
+                        backgroundColor: '#2563eb',
+                        tension: 0.3,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: commonOptions
+        });
+
+    });
+
+</script>
+
 {% endblock %}
+
+
+<!-- {% endblock %} -->

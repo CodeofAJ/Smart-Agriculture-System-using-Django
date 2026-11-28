@@ -13,14 +13,81 @@
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
 
     {% block extra_css %}{% endblock %}
+
+
+<style>
+    /* Desktop sidebar */
+    #app-sidebar {
+        width: 18rem;
+        transition: width 0.25s ease;
+        overflow-x: hidden;
+    }
+
+    /* Collapsed sidebar */
+    .sidebar-collapsed #app-sidebar {
+        width: 5rem;
+    }
+
+    .sidebar-collapsed .sidebar-label,
+    .sidebar-collapsed .sidebar-section-title,
+    .sidebar-collapsed .sidebar-brand-copy,
+    .sidebar-collapsed .sidebar-footer-copy {
+        display: none;
+    }
+
+    .sidebar-collapsed .sidebar-brand {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .sidebar-collapsed .sidebar-menu-link {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .sidebar-collapsed .sidebar-menu-icon {
+        margin: 0;
+    }
+
+    .sidebar-collapsed .sidebar-menu {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .sidebar-collapsed .sidebar-footer {
+        padding: 0.75rem;
+    }
+
+    /* Hide desktop collapse control on mobile */
+    @media (max-width: 1023px) {
+        #app-sidebar {
+            width: 18rem;
+        }
+
+        .sidebar-collapsed #app-sidebar {
+            width: 18rem;
+        }
+
+        .sidebar-collapsed .sidebar-label,
+        .sidebar-collapsed .sidebar-section-title,
+        .sidebar-collapsed .sidebar-brand-copy,
+        .sidebar-collapsed .sidebar-footer-copy {
+            display: initial;
+        }
+    }
+</style>
+
 </head>
+
 
 <body class="min-h-screen bg-base-200 text-base-content">
 
     {% if request.user.is_authenticated %}
 
         <!-- Authenticated Dashboard Layout -->
-        <div class="drawer lg:drawer-open">
+        <div class="drawer lg:drawer-open" id="app-layout">
 
             <input id="main-drawer" type="checkbox" class="drawer-toggle">
 
@@ -47,6 +114,31 @@
 
                         </label>
                     </div>
+
+
+                    <!-- Desktop Sidebar Toggle -->
+                    <div class="hidden lg:block">
+                        <button
+                            type="button"
+                            id="sidebar-toggle"
+                            class="btn btn-square btn-ghost"
+                            aria-label="Toggle sidebar"
+                            title="Collapse or expand sidebar">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                class="h-6 w-6"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor">
+
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+
 
                     <!-- Page Heading -->
                     <div class="flex-1">
@@ -186,53 +278,79 @@
                        class="drawer-overlay">
                 </label>
 
-                <aside class="flex min-h-full w-72 flex-col bg-neutral text-neutral-content">
+                <aside id="app-sidebar"  class="flex min-h-full flex-col bg-neutral text-neutral-content">
 
                     <!-- Brand -->
-                    <div class="flex h-20 items-center gap-3 border-b border-white/10 px-6">
+                    <div class="sidebar-brand flex h-20 shrink-0 items-center gap-3 border-b border-white/10 px-6">
 
-                        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-2xl">
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-2xl">
                             🌱
                         </div>
 
-                        <div>
-                            <h2 class="text-lg font-bold tracking-wide">
-                                Farm<span class="text-green-300">Manage</span>
-                            </h2>
+                        <div class="sidebar-brand-copy">
+                                <h2 class="text-lg font-bold tracking-wide whitespace-nowrap">
+                                    Farm<span class="text-green-300">Manage</span>
+                                </h2>
 
-                            <p class="text-xs text-white/50">
-                                Agriculture Management
-                            </p>
+                                <p class="text-xs text-white/50 whitespace-nowrap">
+                                    Agriculture Management
+                                </p>
                         </div>
 
                     </div>
 
+                    
                     <!-- Navigation -->
-                    <div class="flex-1 px-4 py-6">
+                    <div class="sidebar-menu flex-1 overflow-y-auto px-4 py-6">
 
-                        <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+                        <!-- Main Menu -->
+                        <p class="sidebar-section-title mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-white/40">
                             Main Menu
                         </p>
 
                         <ul class="menu w-full gap-2 p-0">
 
+                            <!-- Dashboard -->
                             <li>
-                                <a href="{% url 'crops:list' %}"
-                                   class="{% if request.resolver_match.app_name == 'crops' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
+                                <a href="/dashboard/"
+                                title="Dashboard"
+                                class="sidebar-menu-link {% if request.resolver_match.app_name == 'dashboard' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
 
-                                    <span>🌾</span>
-                                    <span>Crop Management</span>
-
+                                    <span class="sidebar-menu-icon">📊</span>
+                                    <span class="sidebar-label">Dashboard</span>
                                 </a>
                             </li>
 
+                            <!-- Crops -->
+                            <li>
+                                <a href="{% url 'crops:list' %}"
+                                title="Crop Management"
+                                class="sidebar-menu-link {% if request.resolver_match.app_name == 'crops' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
+
+                                    <span class="sidebar-menu-icon">🌾</span>
+                                    <span class="sidebar-label">Crop Management</span>
+                                </a>
+                            </li>
+
+                            <!-- Fields -->
                             <li>
                                 <a href="{% url 'fields:list' %}"
-                                   class="{% if request.resolver_match.app_name == 'fields' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
+                                title="Field Management"
+                                class="sidebar-menu-link {% if request.resolver_match.app_name == 'fields' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
 
-                                    <span>🌿</span>
-                                    <span>Field Management</span>
+                                    <span class="sidebar-menu-icon">🌿</span>
+                                    <span class="sidebar-label">Field Management</span>
+                                </a>
+                            </li>
 
+                            <!-- Activities -->
+                            <li>
+                                <a href="{% url 'activities:list' %}"
+                                title="Farm Activities"
+                                class="sidebar-menu-link {% if request.resolver_match.app_name == 'activities' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
+
+                                    <span class="sidebar-menu-icon">📋</span>
+                                    <span class="sidebar-label">Farm Activities</span>
                                 </a>
                             </li>
 
@@ -240,33 +358,116 @@
 
                         <div class="divider before:bg-white/10 after:bg-white/10"></div>
 
-                        <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-white/40">
-                            Account
+                        <!-- Inventory -->
+                        <p class="sidebar-section-title mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+                            Inventory
                         </p>
 
                         <ul class="menu w-full gap-2 p-0">
 
                             <li>
-                                <form method="POST" action="{% url 'logout' %}">
-                                    {% csrf_token %}
+                                <a href="{% url 'inventory:list' %}"
+                                title="Inventory Management"
+                                class="sidebar-menu-link {% if request.resolver_match.app_name == 'inventory' and request.resolver_match.url_name != 'transactions' and request.resolver_match.url_name != 'item_transactions' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
 
-                                    <button type="submit"
-                                            class="w-full text-left text-white/80 hover:bg-red-500/20 hover:text-red-300">
-                                        <span>↪</span>
-                                        Logout
-                                    </button>
+                                    <span class="sidebar-menu-icon">📦</span>
+                                    <span class="sidebar-label">Inventory Management</span>
+                                </a>
+                            </li>
 
-                                </form>
+                            <li>
+                                <a href="{% url 'inventory:transactions' %}"
+                                title="Stock Transactions"
+                                class="sidebar-menu-link {% if request.resolver_match.url_name == 'transactions' or request.resolver_match.url_name == 'item_transactions' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
+
+                                    <span class="sidebar-menu-icon">🔄</span>
+                                    <span class="sidebar-label">Stock Transactions</span>
+                                </a>
+                            </li>
+
+                        </ul>
+
+                        <div class="divider before:bg-white/10 after:bg-white/10"></div>
+
+                        <!-- Farm Records -->
+                        <p class="sidebar-section-title mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+                            Farm Records
+                        </p>
+
+                        <ul class="menu w-full gap-2 p-0">
+
+                            <li>
+                                <a href="{% url 'farm_records:harvest_list' %}"
+                                title="Harvest Management"
+                                class="sidebar-menu-link {% if request.resolver_match.url_name|slice:':7' == 'harvest' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
+
+                                    <span class="sidebar-menu-icon">🌽</span>
+                                    <span class="sidebar-label">Harvest Management</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="{% url 'farm_records:expense_list' %}"
+                                title="Expense Management"
+                                class="sidebar-menu-link {% if request.resolver_match.url_name|slice:':7' == 'expense' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
+
+                                    <span class="sidebar-menu-icon">💰</span>
+                                    <span class="sidebar-label">Expense Management</span>
+                                </a>
+                            </li>
+
+                        </ul>
+
+                        <div class="divider before:bg-white/10 after:bg-white/10"></div>
+
+                        <!-- Reports -->
+                        <p class="sidebar-section-title mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+                            Reports
+                        </p>
+
+                        <ul class="menu w-full gap-2 p-0">
+
+                            <li>
+                                <a href="{% url 'financial_reports:report' %}"
+                                title="Financial Reports"
+                                class="sidebar-menu-link {% if request.resolver_match.app_name == 'financial_reports' %}active bg-primary text-primary-content{% else %}text-white/80 hover:bg-white/10 hover:text-white{% endif %}">
+
+                                    <span class="sidebar-menu-icon">📈</span>
+                                    <span class="sidebar-label">Financial Reports</span>
+                                </a>
+                            </li>
+
+                        </ul>
+
+                        <div class="divider before:bg-white/10 after:bg-white/10"></div>
+
+                        <!-- Future Modules -->
+                        <p class="sidebar-section-title mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-white/40">
+                            Future Modules
+                        </p>
+
+                        <ul class="menu w-full gap-2 p-0">
+
+                            <li>
+                                <a title="Irrigation Management - Coming Soon"
+                                class="sidebar-menu-link cursor-not-allowed text-white/40">
+
+                                    <span class="sidebar-menu-icon">💧</span>
+                                    <span class="sidebar-label">Irrigation Management</span>
+                                </a>
                             </li>
 
                         </ul>
 
                     </div>
 
-                    <!-- Sidebar Footer -->
-                    <div class="border-t border-white/10 p-5">
 
-                        <div class="rounded-xl bg-white/5 p-4">
+                    <!-- Sidebar Footer -->
+                 
+                    <!-- Sidebar Footer -->
+                    <div class="sidebar-footer shrink-0 border-t border-white/10 p-5">
+
+                        <div class="sidebar-footer-copy rounded-xl bg-white/5 p-4">
                             <p class="text-sm font-semibold text-green-300">
                                 🌱 Growing Together
                             </p>
@@ -277,6 +478,7 @@
                         </div>
 
                     </div>
+
 
                 </aside>
 
@@ -291,7 +493,45 @@
 
     {% endif %}
 
-    {% block extra_js %}{% endblock %}
+{% block extra_js %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const layout = document.getElementById('app-layout');
+    const toggleButton = document.getElementById('sidebar-toggle');
+
+    if (!layout || !toggleButton) {
+        return;
+    }
+
+    // Restore previous sidebar preference
+    const savedState = localStorage.getItem('ams-sidebar-collapsed');
+
+    if (savedState === 'true' && window.innerWidth >= 1024) {
+        layout.classList.add('sidebar-collapsed');
+    }
+
+    // Toggle sidebar
+    toggleButton.addEventListener('click', function () {
+
+        layout.classList.toggle('sidebar-collapsed');
+
+        const isCollapsed = layout.classList.contains(
+            'sidebar-collapsed'
+        );
+
+        localStorage.setItem(
+            'ams-sidebar-collapsed',
+            isCollapsed
+        );
+
+    });
+
+});
+</script>
+
+{% endblock %}
 
 </body>
 </html>
