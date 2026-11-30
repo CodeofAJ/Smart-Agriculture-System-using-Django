@@ -1,62 +1,339 @@
-{% extends 'base.html' %}
 
-{% block title %}Admin Login | AMS{% endblock %}
+{% load static %}
 
-{% block content %}
+<!DOCTYPE html>
+<html lang="en" data-theme="farm">
 
-<div class="row justify-content-center mt-5">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <div class="col-md-5">
+    <title>Login | FarmManage</title>
 
-        <div class="card shadow">
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+</head>
 
-            <div class="card-header bg-success text-white text-center">
+<body class="min-h-screen bg-base-200">
 
-                <h4 class="mb-0">AMS Administrator Login</h4>
+    <main class="flex min-h-screen">
+
+        <!-- Left Branding Panel -->
+        <section class="relative hidden overflow-hidden bg-[#123d25] text-white lg:flex lg:w-1/2 lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+
+            <!-- Decorative Background -->
+            <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-green-400/10 blur-3xl"></div>
+            <div class="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-lime-400/10 blur-3xl"></div>
+
+            <!-- Brand -->
+            <div class="relative z-10 flex items-center gap-3">
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-green-400/20 text-3xl">
+                    🌱
+                </div>
+
+                <div>
+                    <h1 class="text-2xl font-bold tracking-wide">
+                        FarmManage
+                    </h1>
+
+                    <p class="text-xs text-green-100/60">
+                        Smart Agriculture Management
+                    </p>
+                </div>
 
             </div>
 
-            <div class="card-body p-4">
+            <!-- Main Message -->
+            <div class="relative z-10 max-w-lg">
 
-                {% if form.errors %}
-                <div class="alert alert-danger">
+                <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-green-300/20 bg-white/5 px-4 py-2 text-sm text-green-200">
+                    <span class="h-2 w-2 rounded-full bg-green-400"></span>
+                    Agriculture Management System
                 </div>
+
+                <h2 class="text-4xl font-bold leading-tight xl:text-5xl">
+                    Grow smarter.
+                    <span class="text-green-300">Manage better.</span>
+                    Harvest success.
+                </h2>
+
+                <p class="mt-6 max-w-md text-base leading-7 text-green-100/70">
+                    Manage your crops, fields, farm activities,
+                    inventory and financial records from one
+                    centralized platform.
+                </p>
+
+                <!-- Feature Highlights -->
+                <div class="mt-10 space-y-4">
+
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10">🌾</span>
+                        <span class="text-sm text-green-50/90">Complete crop and field management</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10">📦</span>
+                        <span class="text-sm text-green-50/90">Inventory and stock tracking</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10">📊</span>
+                        <span class="text-sm text-green-50/90">Farm performance and financial reports</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="relative z-10 border-t border-white/10 pt-6">
+                <p class="text-xs text-green-100/50">
+                    Growing Together · Built for smarter farming
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Right Login Panel -->
+        <section class="flex w-full items-center justify-center px-5 py-10 sm:px-8 lg:w-1/2">
+
+            <div class="w-full max-w-md">
+
+                <!-- Mobile Branding -->
+                <div class="mb-8 text-center lg:hidden">
+
+                    <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-3xl shadow-lg">
+                        🌱
+                    </div>
+
+                    <h1 class="text-2xl font-bold text-primary">
+                        FarmManage
+                    </h1>
+
+                    <p class="mt-1 text-xs text-base-content/60">
+                        Smart Agriculture Management
+                    </p>
+
+                </div>
+
+
+                <!-- Login Heading -->
+                <div class="mb-8">
+
+                    <p class="text-sm font-semibold uppercase tracking-widest text-primary">
+                        Administrator Portal
+                    </p>
+
+                    <h2 class="mt-3 text-3xl font-bold tracking-tight">
+                        Welcome back!
+                    </h2>
+
+                    <p class="mt-2 text-sm text-base-content/60">
+                        Enter your credentials to access your farm dashboard.
+                    </p>
+
+                </div>
+
+
+                <!-- Authentication Errors -->
+                {% if form.non_field_errors %}
+                    <div class="alert alert-error mb-5 text-sm">
+                        <span>
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </span>
+                    </div>
                 {% endif %}
 
-                <form method="post">
+
+                <!-- Login Form -->
+                <form method="POST" class="space-y-5">
 
                     {% csrf_token %}
 
-                    <div class="mb-3">
+                    <!-- Username -->
+                    <div class="form-control">
 
-                        <label class="form-label">Username</label>
+                        <label for="id_username" class="label">
+                            <span class="label-text font-semibold">
+                                Username
+                            </span>
+                        </label>
 
-                        <input type="text" name="username" class="form-control" required>
+                        <div class="relative">
+
+                            <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base-content/40">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     class="h-5 w-5"
+                                     fill="none"
+                                     viewBox="0 0 24 24"
+                                     stroke="currentColor">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          stroke-width="1.8"
+                                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 8 0 0116 0"/>
+                                </svg>
+                            </span>
+
+                            <input
+                                type="text"
+                                name="username"
+                                id="id_username"
+                                value="{{ form.username.value|default:'' }}"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                class="input input-bordered h-12 w-full pl-12 focus:border-primary"
+                                required
+                                autofocus>
+
+                        </div>
+
+                        {% for error in form.username.errors %}
+                            <p class="mt-1 text-xs text-error">{{ error }}</p>
+                        {% endfor %}
 
                     </div>
 
-                    <div class="mb-3">
 
-                        <label class="form-label">Password</label>
+                    <!-- Password -->
+                    <div class="form-control">
 
-                        <input type="password" name="password" class="form-control" required>
+                        <label for="id_password" class="label">
+                            <span class="label-text font-semibold">
+                                Password
+                            </span>
+                        </label>
+
+                        <div class="relative">
+
+                            <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base-content/40">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     class="h-5 w-5"
+                                     fill="none"
+                                     viewBox="0 0 24 24"
+                                     stroke="currentColor">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          stroke-width="1.8"
+                                          d="M12 15v2m-6 4h12a2 2 0 002-2v-3a2 2 0 00-2-2H6a2 2 0 00-2 2v3a2 2 0 002 2zm10-9V7a4 4 0 00-8 0v3h8z"/>
+                                </svg>
+                            </span>
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="id_password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                class="input input-bordered h-12 w-full pl-12 pr-16 focus:border-primary"
+                                required>
+
+                            <button
+                                type="button"
+                                id="toggle-password"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-3 py-2 text-xs font-semibold text-primary hover:bg-base-200"
+                                aria-label="Show password">
+                                Show
+                            </button>
+
+                        </div>
+
+                        {% for error in form.password.errors %}
+                            <p class="mt-1 text-xs text-error">{{ error }}</p>
+                        {% endfor %}
 
                     </div>
 
-                    <button type="submit" class="btn btn-success w-100">
-                        Login
-                    </button>
 
+                    <!-- Redirect -->
                     <input type="hidden" name="next" value="{{ next }}">
+
+
+                    <!-- Submit Button -->
+                    <button
+                        type="submit"
+                        class="btn btn-primary mt-2 h-12 w-full text-base font-semibold shadow-md">
+
+                        Sign In
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="h-5 w-5"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor">
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  stroke-width="2"
+                                  d="M5 12h14m-7-7l7 7-7 7"/>
+                        </svg>
+
+                    </button>
 
                 </form>
 
+
+                <!-- Security Notice -->
+                <div class="mt-8 rounded-xl border border-base-300 bg-base-100 p-4">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success">
+                            🔒
+                        </div>
+
+                        <div>
+                            <p class="text-sm font-semibold">
+                                Secure Administrator Access
+                            </p>
+
+                            <p class="mt-1 text-xs text-base-content/60">
+                                Your farm management data is protected.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Copyright -->
+                <p class="mt-8 text-center text-xs text-base-content/50">
+                    © {% now "Y" %} FarmManage. All rights reserved.
+                </p>
+
             </div>
 
-        </div>
+        </section>
 
-    </div>
+    </main>
 
-</div>
 
-{% endblock %}
+    <!-- Password Visibility -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const passwordInput = document.getElementById('id_password');
+            const toggleButton = document.getElementById('toggle-password');
+
+            toggleButton.addEventListener('click', function () {
+
+                const isHidden = passwordInput.type === 'password';
+
+                passwordInput.type = isHidden ? 'text' : 'password';
+
+                toggleButton.textContent = isHidden ? 'Hide' : 'Show';
+
+                toggleButton.setAttribute(
+                    'aria-label',
+                    isHidden ? 'Hide password' : 'Show password'
+                );
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
