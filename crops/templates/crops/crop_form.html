@@ -1,88 +1,147 @@
+
 {% extends 'base.html' %}
 
-{% block title %}Crop Form | AMS{% endblock %}
+{% block title %}
+    {% if object %}Edit Crop{% else %}Add New Crop{% endif %} | Smart AgriERP
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    #crop-form input:not([type="checkbox"]),
+    #crop-form select,
+    #crop-form textarea {
+        width: 100%;
+        border: 1px solid var(--color-base-300);
+        border-radius: 0.65rem;
+        background-color: var(--color-base-100);
+        color: var(--color-base-content);
+        padding: 0.7rem 0.85rem;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #crop-form input:focus,
+    #crop-form select:focus,
+    #crop-form textarea:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 15%, transparent);
+    }
+
+    #crop-form textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    #crop-form input[type="checkbox"] {
+        accent-color: var(--color-primary);
+    }
+</style>
+{% endblock %}
 
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="mx-auto max-w-5xl">
 
-    <div class="col-lg-8">
+    <!-- Page Heading -->
+    <div class="mb-6">
+        <div class="flex items-center gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-success/10 text-success">
+                <span class="text-2xl">🌱</span>
+            </div>
 
-        <div class="card shadow-sm">
-
-            <div class="card-header bg-success text-white">
-
-                <h4 class="mb-0">
+            <div>
+                <h1 class="text-2xl font-bold text-base-content">
+                    {% if object %}Edit Crop{% else %}Add New Crop{% endif %}
+                </h1>
+                <p class="mt-1 text-sm text-base-content/60">
                     {% if object %}
-                        Edit Crop
+                        Update your crop information and cultivation details.
                     {% else %}
-                        Add New Crop
+                        Register a new crop in your farm management system.
                     {% endif %}
-                </h4>
-
+                </p>
             </div>
+        </div>
+    </div>
 
+    <!-- Form Card -->
+    <div class="overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm">
 
-            <div class="card-body">
-
-                <form method="post">
-
-                    {% csrf_token %}
-
-                    {% if form.non_field_errors %}
-                        <div class="alert alert-danger">
-                            {{ form.non_field_errors }}
-                        </div>
-                    {% endif %}
-
-
-                    {% for field in form %}
-
-                        <div class="mb-3">
-
-                            <label class="form-label fw-semibold">
-                                {{ field.label }}
-                            </label>
-
-                            {{ field }}
-
-                            {% if field.help_text %}
-                                <small class="text-muted">
-                                    {{ field.help_text }}
-                                </small>
-                            {% endif %}
-
-                            {% for error in field.errors %}
-                                <div class="text-danger small">
-                                    {{ error }}
-                                </div>
-                            {% endfor %}
-
-                        </div>
-
-                    {% endfor %}
-
-
-                    <div class="d-flex gap-2">
-
-                        <button type="submit" class="btn btn-success">
-                            Save Crop
-                        </button>
-
-                        <a href="{% url 'crops:list' %}"
-                           class="btn btn-secondary">
-                            Cancel
-                        </a>
-
-                    </div>
-
-                </form>
-
-            </div>
-
+        <div class="border-b border-base-300 bg-success/5 px-6 py-4">
+            <h2 class="font-semibold text-base-content">
+                Crop Information
+            </h2>
+            <p class="mt-1 text-xs text-base-content/60">
+                Enter the details below to manage your crop.
+            </p>
         </div>
 
+        <form method="post" id="crop-form" class="p-6">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-error mb-6">
+                    <span>{{ form.non_field_errors }}</span>
+                </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+                {% for field in form %}
+                    <div class="{% if field.name == 'description' %}md:col-span-2{% endif %}">
+
+                        <label for="{{ field.id_for_label }}"
+                               class="mb-2 block text-sm font-semibold text-base-content">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span class="text-error">*</span>
+                            {% endif %}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <p class="mt-1 text-xs text-base-content/60">
+                                {{ field.help_text }}
+                            </p>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <p class="mt-1 text-sm text-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-8 flex flex-col-reverse gap-3 border-t border-base-300 pt-6 sm:flex-row sm:justify-end">
+
+                <a href="{% url 'crops:list' %}"
+                   class="btn btn-outline w-full sm:w-auto">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn btn-success w-full sm:w-auto">
+                    {% if object %}
+                        Update Crop
+                    {% else %}
+                        Save Crop
+                    {% endif %}
+                </button>
+
+            </div>
+
+        </form>
     </div>
+
+    <p class="mt-4 text-xs text-base-content/50">
+        <span class="text-error">*</span> Required fields
+    </p>
 
 </div>
 
