@@ -18,45 +18,87 @@ class CropForm(forms.ModelForm):
             'description',
         ]
 
+        # widgets = {
+        #     'name': forms.TextInput(attrs={
+        #         'class': 'form-control',
+        #         'placeholder': 'Enter crop name'
+        #     }),
+
+        #     'variety': forms.TextInput(attrs={
+        #         'class': 'form-control',
+        #         'placeholder': 'Enter crop variety'
+        #     }),
+
+        #     'category': forms.Select(attrs={
+        #         'class': 'form-select'
+        #     }),
+
+        #     'field': forms.Select(attrs={
+        #         'class': 'form-select'
+        #     }),
+
+        #     'planting_date': forms.DateInput(attrs={
+        #         'class': 'form-control',
+        #         'type': 'date'
+        #     }),
+
+        #     'expected_harvest_date': forms.DateInput(attrs={
+        #         'class': 'form-control',
+        #         'type': 'date'
+        #     }),
+
+        #     'status': forms.Select(attrs={
+        #         'class': 'select select-bordered w-full'
+        #     }),
+
+        #     'description': forms.Textarea(attrs={
+        #         'class': 'form-control',
+        #         'rows': 4,
+        #         'placeholder': 'Enter crop description'
+        #     }),
+        # }
+
         widgets = {
             'name': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Enter crop name'
+                'class': 'input input-bordered w-full',
+                'placeholder': 'Enter crop name',
             }),
 
             'variety': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Enter crop variety'
+                'class': 'input input-bordered w-full',
+                'placeholder': 'Enter crop variety',
             }),
 
             'category': forms.Select(attrs={
-                'class': 'form-select'
+                'class': 'select select-bordered w-full',
             }),
 
             'field': forms.Select(attrs={
-                'class': 'form-select'
+                'class': 'select select-bordered w-full',
             }),
 
             'planting_date': forms.DateInput(attrs={
-                'class': 'form-control',
-                'type': 'date'
+                'class': 'input input-bordered w-full',
+                'type': 'date',
             }),
 
             'expected_harvest_date': forms.DateInput(attrs={
-                'class': 'form-control',
-                'type': 'date'
+                'class': 'input input-bordered w-full',
+                'type': 'date',
             }),
 
             'status': forms.Select(attrs={
-                'class': 'form-select'
+                'class': 'select select-bordered w-full',
             }),
 
             'description': forms.Textarea(attrs={
-                'class': 'form-control',
+                'class': 'textarea textarea-bordered w-full',
                 'rows': 4,
-                'placeholder': 'Enter crop description'
+                'placeholder': 'Enter crop description',
             }),
-        }
+        } 
+
+
 
     def clean(self):
         cleaned_data = super().clean()
