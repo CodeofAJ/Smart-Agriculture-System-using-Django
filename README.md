@@ -1,5 +1,11 @@
 # 🌱 Smart Agriculture Management System
 
+<img width="1366" height="768" alt="1" src="https://github.com/user-attachments/assets/50ec9a7e-9438-464c-861b-f818135fe1c2" />
+<img width="1366" height="768" alt="2" src="https://github.com/user-attachments/assets/0e0e750b-29a0-4ae9-a894-5adfd265f919" />
+<img width="1366" height="768" alt="3" src="https://github.com/user-attachments/assets/c914c1c4-2e24-4279-b622-3fbc6aea7197" />
+<img width="1366" height="768" alt="4" src="https://github.com/user-attachments/assets/890f2502-455f-4dc6-8432-87155b3df00b" />
+<img width="1366" height="768" alt="6" src="https://github.com/user-attachments/assets/4fdf3af8-f1f6-4a22-a7ad-5d981aea589b" />
+
 A web-based **Smart Agriculture Management System** developed using Django to simplify and streamline farm management operations. The system helps farmers manage crops, fields, daily farm activities, inventory, harvest records, and expenses through a centralized platform.
 
 The application provides an intuitive dashboard with visual insights into farm operations, inventory movements, harvest performance, and financial records.
