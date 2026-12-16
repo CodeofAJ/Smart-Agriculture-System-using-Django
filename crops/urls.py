@@ -1,4 +1,6 @@
 from django.urls import path
+from django.urls import resolve
+
 
 from .views import (
     CropListView,
