@@ -153,6 +153,9 @@ MAILERS = {
 # LOGOUT_REDIRECT_URL = '/accounts/login/'
 
 
+
+
+
 # Authentication Settings
 
 LOGIN_URL = 'accounts/login'
@@ -160,6 +163,7 @@ LOGIN_URL = 'accounts/login'
 LOGIN_REDIRECT_URL = '/dashboard/'
 
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+
 
 
 # Celery Configuration
@@ -177,8 +181,9 @@ CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'Asia/Kolkata'
 
 
-# Celery Beat Schedule
 
+
+# Celery Beat Schedule
 CELERY_BEAT_SCHEDULE = {
     'test-celery-every-minute': {
         'task': 'crops.tasks.test_celery_task',
