@@ -1,5 +1,6 @@
 from django.shortcuts import render
 import calendar
+import logging
 from django.db.models.functions import TruncMonth
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db.models import Sum, Count, F
@@ -13,6 +14,13 @@ from inventory.models import Inventory, InventoryTransaction
 from farm_records.models import Harvest, Expense
 
 from decimal import Decimal
+
+logger = logging.getLogger(__name__)
+
+
+
+
+
 
 
 class AdminRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
