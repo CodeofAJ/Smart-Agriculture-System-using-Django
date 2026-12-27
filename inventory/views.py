@@ -13,9 +13,15 @@ from django.views.generic import (
     DeleteView,
     FormView,
 )
+import logging
 
 from .models import Inventory, InventoryTransaction
 from .forms import InventoryForm, InventoryTransactionForm
+
+
+logger = logging.getLogger(__name__)
+
+
 
 
 # --------------------------------------------------
