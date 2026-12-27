@@ -7,6 +7,9 @@ from django.db.models import Sum, Count, F
 from django.utils import timezone
 from django.views.generic import TemplateView
 
+from django.http   import HttpResponse
+from django.shortcuts import get_object_or_404
+
 from crops.models import Crop
 from fields.models import Field
 from activities.models import FarmActivity
@@ -18,7 +21,15 @@ from decimal import Decimal
 logger = logging.getLogger(__name__)
 
 
+def home(request):
 
+    logger.info("Home page accessed")
+
+    logger.warning("This is a warning")
+
+    logger.error("This is an error")
+
+    return HttpResponse("Hello Django")
 
 
 
