@@ -37,7 +37,7 @@ class CropListView(AdminRequiredMixin, ListView):
         category = self.request.GET.get('category', '')
         status = self.request.GET.get('status', '')
         
-        # pdb.set_trace()
+        pdb.set_trace()
 
         if search:
             queryset = queryset.filter(
