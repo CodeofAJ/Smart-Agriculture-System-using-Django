@@ -8,7 +8,7 @@ from django.views.generic import (
     UpdateView,
     DeleteView,
 )
-
+import pdb
 from .models import Crop, Category
 from .forms import CropForm
 
@@ -30,10 +30,14 @@ class CropListView(AdminRequiredMixin, ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-
+        # pdb.set_trace()
+        # breakpoint()
         search = self.request.GET.get('q', '').strip()
+        # pdb.set_trace()
         category = self.request.GET.get('category', '')
         status = self.request.GET.get('status', '')
+        
+        # pdb.set_trace()
 
         if search:
             queryset = queryset.filter(
