@@ -162,7 +162,7 @@ class DashboardView(AdminRequiredMixin, TemplateView):
 
    
         # ----------------------------------
-        # Harvest Revenue
+        # Harvest Revenue                   |######################################################################
         # ----------------------------------
 
         # harvest_summary = Harvest.objects.aggregate(
